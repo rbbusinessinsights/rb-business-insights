@@ -11,6 +11,11 @@
       "statusCode": 301
     },
     {
+      "route": "/people-performance-index.html",
+      "redirect": "/the-performance-edge.html",
+      "statusCode": 301
+    },
+    {
       "route": "/article-performance-conversation-problem.html",
       "headers": {
         "Cache-Control": "no-store, max-age=0"
