@@ -38,6 +38,7 @@ body{font-family:Arial,sans-serif}
 .wrap .cta a{background:#d4a017;color:#031b34}
 footer p{color:#fff}
 footer a{color:#9ff3f0}
+footer .assessment-copyright{font-size:12px;color:#d2e3e8}
 @media(max-width:700px){.wrap .panel{padding:25px 18px}.scale{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.score{min-height:48px}}
 @media print{.navbar,footer{display:none!important}.wrap .panel{padding:0}.wrap .cta h2{color:#062b55!important}}
 .performance-edge-logo{display:block;width:min(100%,600px);height:auto;margin:0 0 22px;object-fit:contain}
@@ -45,6 +46,19 @@ footer a{color:#9ff3f0}
 .report-logo{display:none}
 @media(max-width:700px){.performance-edge-logo{width:100%;margin-bottom:18px}}
 @media print{.results-logo{display:none}.report-logo{display:block;width:min(100%,180px);height:auto;margin:0 0 20px}}
+.report-notices{display:none}
+@page{
+  margin:15mm 15mm 20mm;
+  @bottom-left{
+    content:"© 2026 RB Business Insights Ltd. The Performance Edge. All rights reserved.";
+    color:#344b5a;
+    font:9pt/1.3 Arial,sans-serif;
+  }
+}
+@media print{
+  #results:not(.hidden) + .report-notices{display:block}
+  .report-usage{margin:20px 0 0;font-size:10pt;color:#344b5a;break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -84,6 +98,9 @@ footer a{color:#9ff3f0}
 <section id="assessment" class="panel hidden"><div class="progress-head"><span id="dimensionName"></span><span id="progressText"></span></div><div class="track"><div id="progressFill" class="fill" style="width:0%"></div></div><div class="eyebrow" id="questionLabel"></div><div class="question" id="questionText" role="heading" aria-level="2" aria-live="polite"></div><div class="scale" id="scale" role="group" aria-label="Rate this statement from 1 to 10"></div><div class="scale-ends"><span>1 · Not demonstrated in practice</span><span>10 · Consistently demonstrated with evidence</span></div><details class="guide"><summary>What do the scores mean?</summary><table><tbody><tr><td><strong>1–2</strong></td><td>Significant weakness</td><td>Little evidence of this happening consistently.</td></tr><tr><td><strong>3–4</strong></td><td>Developing</td><td>Some positive examples, but inconsistent across the organisation.</td></tr><tr><td><strong>5–6</strong></td><td>Established</td><td>Generally happening, with clear opportunities to improve.</td></tr><tr><td><strong>7–8</strong></td><td>Strong</td><td>Consistently demonstrated across most of the organisation.</td></tr><tr><td><strong>9–10</strong></td><td>Exceptional</td><td>Embedded, supported by evidence and delivering measurable results.</td></tr></tbody></table></details><div id="highPrompt" class="note hidden"><p><strong>A moment to reflect:</strong> A 9 or 10 means exceptional, evidenced practice. Would employees independently support this assessment?</p></div><div class="actions"><button id="back" class="btn secondary">← Back</button><button id="next" class="btn primary" disabled>Continue →</button></div></section>
 <section id="reflection" class="panel hidden"><div class="eyebrow">Leadership reality check</div><h2>A moment to reflect</h2><div class="challenge"><p id="reflectionText"></p></div><p>This is a reflection, not an additional scored question. You can revisit your answers if you'd like.</p><div class="actions"><button id="reflectBack" class="btn secondary">← Review last answer</button><button id="reflectContinue" class="btn primary">Continue →</button></div></section>
 <section id="results" class="panel hidden"><img class="performance-edge-logo results-logo" src="/images/performance-edge-horizontal.png" alt="The Performance Edge — People Performance Progress, by RB Business Insights"><img class="performance-edge-logo report-logo" src="/images/performance-edge-compact.png" alt="The Performance Edge — People Performance Progress, by RB Business Insights"><div class="eyebrow">Your personalised leadership diagnostic</div><div class="result-head"><div><h1 style="font-size:clamp(30px,4vw,48px)">The Performance Edge</h1><p>Your Leadership and Organisational Performance Insights</p><h3 id="ratingTitle"></h3><p id="ratingDescription" class="lead"></p></div><div id="overallScore" class="bigscore" aria-label="Overall index score"></div></div><div class="section"><h2>Your seven dimensions</h2><div id="dimensionBars" class="bars"></div></div><div class="section"><h2>Where you're strongest</h2><div id="strengthCards" class="cards"></div></div><div class="section"><h2>Where to focus next</h2><div id="developmentCards" class="cards"></div><div id="recommendedReading" class="reading"></div></div><div class="section"><h2>Leadership reality check</h2><p>These patterns may indicate disconnects worth exploring. They do <strong>not</strong> establish actual differences between leadership and employee perceptions.</p><div id="disconnects"></div></div><div class="cta"><h2>Turn insight into meaningful improvement</h2><p>Your results are a starting point, not the whole picture. RB Business Insights helps organisations connect strategy, leadership, employee experience and performance. Explore what your findings could mean in practice.</p><a href="https://outlook.office.com/book/RBBusinessinsights1@rb-businessinsights.co.uk/?ismsaljsauthenabled">Book a Free Consultation</a></div><p class="foot">This index reflects one leader's assessment. Scores are not industry benchmarks or a validated prediction of business performance. Independent employee insight and performance evidence are needed to verify the findings.</p><div class="actions no-print"><button id="print" class="btn primary">Download / print report</button><button id="restart" class="btn secondary">Start again</button></div><p class="foot no-print">To save a PDF, choose “Save as PDF” in your browser's print window. No results are transmitted to a server.</p></section>
+<div class="report-notices">
+  <p class="report-usage">This report is provided for the recipient's personal or internal organisational use. Reproduction, redistribution or commercial use without written permission is prohibited, except where permitted by law.</p>
+</div>
 </main>
 <footer>
   <div class="footer-content">
@@ -91,6 +108,7 @@ footer a{color:#9ff3f0}
     <p>Helping organisations turn people insight into practical improvement through Investors in People support, employee voice, leadership reviews and organisational development.</p>
     <p><strong>Email:</strong> <a href="mailto:richard@rb-businessinsights.co.uk">richard@rb-businessinsights.co.uk</a></p>
     <p style="margin-top:30px;font-size:14px;color:#9ff3f0">&copy; 2026 RB Business Insights. All rights reserved.</p>
+    <p class="assessment-copyright">&copy; 2026 RB Business Insights Ltd. The Performance Edge. All rights reserved.</p>
   </div>
 </footer>
 <script>
