@@ -528,79 +528,57 @@
       border-radius: 4px;
     }
 
-    /* LATEST INSIGHTS */
-    .latest-insight {
+    /* PERFORMANCE EDGE */
+    .performance-feature {
       margin: 14px 0 24px;
       padding: clamp(28px, 4vw, 42px);
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 28px;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 48px);
       align-items: center;
       border-radius: 14px;
       background: linear-gradient(115deg, #031b34, #062b55 62%, #075d72);
       box-shadow: 0 8px 24px rgba(3, 27, 52, 0.16);
     }
 
-    .latest-insight-kicker {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 10px;
-      color: #9ff3f0;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+    .performance-feature img {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      border-radius: 8px;
     }
 
-    .latest-insight-kicker::before {
-      content: "";
-      width: 32px;
-      height: 2px;
-      background: #d4a017;
-    }
-
-    .latest-insight h2 {
+    .performance-feature h2 {
       margin: 0;
       color: white !important;
       font-size: clamp(26px, 3vw, 36px);
       line-height: 1.16;
     }
 
-    .latest-insight p:not(.latest-insight-kicker) {
+    .performance-feature p {
       max-width: 720px;
       margin: 12px 0 0;
       color: rgba(255, 255, 255, 0.88);
     }
 
-    .latest-insight-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: flex-start;
-      min-width: 190px;
-    }
-
-    .latest-insight-actions a {
-      color: white;
-      font-weight: 700;
-    }
-
-    .latest-insight-actions .insight-read-link {
+    .performance-feature-link {
       display: inline-flex;
+      margin-top: 20px;
       padding: 12px 18px;
       border-radius: 6px;
       background: #d4a017;
       color: #031b34;
+      font-weight: 700;
       text-decoration: none;
     }
 
-    .latest-insight-actions .insight-read-link:hover { background: #e5b536; }
-    .latest-insight-actions .insight-all-link { color: #9ff3f0; }
+    .performance-feature-link:hover { background: #e5b536; }
+    .performance-feature-link:focus-visible { outline: 3px solid #9ff3f0; outline-offset: 3px; }
 
     @media (max-width: 700px) {
-      .latest-insight { grid-template-columns: 1fr; gap: 22px; }
-      .latest-insight-actions { min-width: 0; }
+      .performance-feature { grid-template-columns: 1fr; gap: 22px; }
+      .performance-feature img { max-width: 260px; }
     }
 
     /* HIGHLIGHTS + CONTACT */
@@ -1387,15 +1365,13 @@
     </div>
   </div>
 
-  <div class="latest-insight" aria-labelledby="latest-insights-title">
+  <div class="performance-feature" aria-labelledby="performance-feature-title">
+    <img src="images/performance-edge-compact.png" alt="The Performance Edge — People Performance Progress, by RB Business Insights" width="1844" height="1111" loading="lazy">
     <div>
-      <p class="latest-insight-kicker">Latest insight</p>
-      <h2 id="latest-insights-title">Are We Missing the Connection Between Employee Experience and Customer Experience?</h2>
-      <p>Employee and customer experiences are often managed separately, but the experience customers receive is shaped by the people, systems and culture behind the brand promise.</p>
-    </div>
-    <div class="latest-insight-actions">
-      <a class="insight-read-link" href="article-employee-customer-experience.html">Read the latest article</a>
-      <a class="insight-all-link" href="resources-articles.html">View all resources</a>
+      <h2 id="performance-feature-title">Is your organisation performing, or simply functioning?</h2>
+      <p>Challenge conventional thinking about leadership, people and performance.</p>
+      <p>Discover what could unlock your organisation's potential with The Performance Edge, our free leadership and organisational performance assessment.</p>
+      <a class="performance-feature-link" href="people-performance-index.html">Take the Free Assessment →</a>
     </div>
   </div>
 
