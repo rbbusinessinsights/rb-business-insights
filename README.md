@@ -15,6 +15,20 @@ We provide practical, tailored solutions for organizations across the public, pr
 
 ## Key Features
 
+### Analytics consent
+
+The shared `clarity-consent.js` script asks visitors to accept or reject Microsoft
+Clarity analytics before loading the Clarity tag. Cookie settings are available
+in the footer, and the choice is stored in the browser for 180 days. Keep
+Clarity Consent Mode enabled in the Microsoft Clarity project; analytics consent
+is passed through Consent V2, while advertising consent is denied.
+
+The Performance Edge and the leadership competencies assessment and peer sheet
+use `data-no-clarity` to prevent Clarity from loading, even when analytics
+consent has been granted. Preserve this exclusion to protect their browser-only
+assessment and feedback information. Add the consent script to the head of any
+new HTML page, and use the same exclusion for pages containing private responses.
+
 ✅ **15+ Years of Experience** - Proven track record of organizational transformation  
 ✅ **Evidence-Based Approach** - Strategies grounded in research and best practices  
 ✅ **Multi-Sector Expertise** - Success across public, private, and not-for-profit organizations  
