@@ -34,6 +34,15 @@ jobs:
           app_location: "/"
           api_location: ""
           output_location: "."
+      - name: Submit URLs to IndexNow
+        continue-on-error: true
+        run: |
+          KEY=f2cc7895cbf04b25a042615d7c90d395
+          HOST=www.rb-businessinsights.co.uk
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' | sed 's/.*/"&"/' | paste -sd, -)
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/$KEY.txt\",\"urlList\":[$URLS]}"
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
