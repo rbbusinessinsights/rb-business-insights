@@ -37,12 +37,28 @@ jobs:
       - name: Submit URLs to IndexNow
         continue-on-error: true
         run: |
+          set -o pipefail
           KEY=f2cc7895cbf04b25a042615d7c90d395
           HOST=www.rb-businessinsights.co.uk
-          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' | sed 's/.*/"&"/' | paste -sd, -)
-          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+          if ! URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' | sed 's/.*/"&"/' | paste -sd, -); then
+            echo "::warning::IndexNow submission skipped: could not read URLs from sitemap.xml."
+            exit 1
+          fi
+          if HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
-            -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/$KEY.txt\",\"urlList\":[$URLS]}"
+            -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/$KEY.txt\",\"urlList\":[$URLS]}"); then
+            echo "IndexNow HTTP response: $HTTP_CODE"
+            case "$HTTP_CODE" in
+              200) echo "IndexNow received the submitted URLs." ;;
+              202) echo "IndexNow received the submitted URLs; key validation is pending." ;;
+              *) echo "::warning::IndexNow submission returned HTTP $HTTP_CODE."; exit 1 ;;
+            esac
+          else
+            CURL_EXIT_CODE=$?
+            echo "IndexNow HTTP response: ${HTTP_CODE:-unavailable}"
+            echo "::warning::IndexNow request failed (curl exit code $CURL_EXIT_CODE)."
+            exit 1
+          fi
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
