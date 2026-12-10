@@ -1,0 +1,19 @@
+# RB Business Insights
+
+> RB Business Insights is a UK people, culture and business improvement consultancy, founded by Richard Budd (Founder and Principal Consultant).
+
+## Services
+- [Investors in People consultancy](https://www.rb-businessinsights.co.uk/investors-in-people.html): readiness reviews, accreditation preparation, gap analysis, focus groups and continuous improvement support.
+- [Employee voice and engagement](https://www.rb-businessinsights.co.uk/employee-voice-engagement.html): surveys, pulse checks, listening groups, culture diagnostics and action planning.
+- [Leadership development](https://www.rb-businessinsights.co.uk/leadership-development.html)
+- [Organisational development](https://www.rb-businessinsights.co.uk/organisational-development.html): strategic planning, OKRs, culture transformation and operational improvement.
+- [All services](https://www.rb-businessinsights.co.uk/services.html)
+
+## Tools and resources
+- [The Performance Edge](https://www.rb-businessinsights.co.uk/the-performance-edge.html): a free leadership assessment of 28 questions across 7 dimensions, giving instant personalised insights. Answers stay in the user's browser.
+- [Leadership Competencies Explorer](https://www.rb-businessinsights.co.uk/resource-leadership-competencies.html): an interactive guide to the 38 Korn Ferry Leadership Architect competencies.
+- [Articles and resources](https://www.rb-businessinsights.co.uk/resources-articles.html): articles on leadership, culture, engagement, strategy and performance.
+
+## About
+- [About RB Business Insights](https://www.rb-businessinsights.co.uk/about-rb-business-insights.html)
+- [Meet the team](https://www.rb-businessinsights.co.uk/meet-the-team.html)

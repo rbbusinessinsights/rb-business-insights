@@ -13,6 +13,3 @@ Sitemap: https://www.rb-businessinsights.co.uk/sitemap.xml
 
 # Crawl delay (optional - allows servers to process requests responsibly)
 Crawl-delay: 1
-
-# Request rate
-Request-rate: 30/60
